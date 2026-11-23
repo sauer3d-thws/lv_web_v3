@@ -1902,6 +1902,9 @@ dies relativ wenige.
 Wir betrachten unsere Beispielseite `Samples/Media Querie/index.html`. 
 Diese ändert ihr Layout sowie die Hintergrundfarbe dynamisch je nach verfügbarem Platz im Browserfenster.
 
+[Media-Queries-Beispiel](<../Samples/Media Querie/index.html>)
+
+
 ---
 <!-- _class: twocolumns -->
 #### Die Mobile Ansicht (Default)
