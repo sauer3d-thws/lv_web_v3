@@ -143,6 +143,8 @@ Entwicklertools der Browser (Console, Sources, Debugging)
   - **TypeError:** Zugriff/Methode auf `null` oder `undefined` (`Cannot read properties of undefined`).
   - **SyntaxError:** Code verstößt gegen die Syntaxregeln (z. B. fehlende Klammer `)`).
 
+---
+
 > **Praxis-Tipp:** Ein Klick auf die Zeilennummer rechts neben der Fehlermeldung in der Konsole springt direkt zur Fehlerquelle im Sources-Tab!
 
 ---
@@ -171,7 +173,7 @@ Entwicklertools der Browser (Console, Sources, Debugging)
 - **Ausführbare Demodatei:** [`Samples/JS/debugger.html`](../Samples/JS/debugger.html)
 - **1. DevTools öffnen:** Seite laden und `F12` (oder `Rechtsklick -> Untersuchen`) drücken.
 - **2. Aktion ausführen:** Klick auf den Button "Summe berechnen".
-  - 🛑 Browser stoppt automatisch bei `debugger;` in der Funktion `berechneSumme()`.
+  - Browser stoppt automatisch bei `debugger;` in der Funktion `berechneSumme()`.
 - **3. Variablen inspizieren (Sources-Tab -> Scope):**
   - Fahre mit der Maus über `a` und `b` oder prüfe das **Scope-Panel**.
   - Erkenne den Typ: `a = "5"` (String) vs. `b = 10` (Number).
@@ -196,7 +198,7 @@ Entwicklertools der Browser (Console, Sources, Debugging)
 - **4. Code Schritt für Schritt ausführen:** Mit $F10$ (Step Over) den Ablauf kontrollieren.
 - **5. Fehler beheben:** Typumwandlung ergänzen (`Number(...)`) & Code korrigieren.
 
->Debuggen ist systematische Hypothesenprüfung – nicht Raten!
+> Debuggen ist systematische Hypothesenprüfung – nicht Raten!
 
 ---
 ### Einbindung von Javascript
@@ -209,13 +211,13 @@ Saubere Einbindung im HTML: <script defer> und ES-Module (type="module")
 
 1. **Inline-Event-Handler (Veraltet / No-Go):**
    - `<button onclick="alert('Hallo!')">Klick</button>`
-   - ❌ Vermischt HTML & Logik, schwer wartbar, Sicherheitsrisiken.
+   - Vermischt HTML & Logik, schwer wartbar, Sicherheitsrisiken.
 2. **Internes Skript (`<script>`-Tag im HTML):**
    - `<script> console.log("Hallo Welt"); </script>`
-   - ✅ Gut für kleine Test-Skripte & Demos. ❌ Nicht wiederverwendbar.
+   - Gut für kleine Test-Skripte & Demos. Nicht wiederverwendbar.
 3. **Externes Skript (Standard & Best Practice):**
    - `<script src="app.js"></script>`
-   - ✅ **Saubere Trennung**, Browser-Caching, wiederverwendbar.
+   - **Saubere Trennung**, Browser-Caching, wiederverwendbar.
 
 ---
 #### Vergleich: Vor- und Nachteile der Einbindung
@@ -320,8 +322,8 @@ document.getElementById('addBtn').addEventListener('click', () => {
 ### Wichtige Stolperfallen bei ES-Modulen
 
 - **1. Pfadangabe beim Import:**
-  - ❌ `import { addieren } from 'calculator.js';` *(Fehler im Browser!)*
-  - ✅ `import { addieren } from './calculator.js';` *(Relativer Pfad mit `./` Pflicht!)*
+  - `import { addieren } from 'calculator.js';` *(Fehler im Browser!)*
+  - `import { addieren } from './calculator.js';` *(Relativer Pfad mit `./` Pflicht!)*
 - **2. Browser-Sicherheitsregel (CORS / `file://`):**
   - Öffnen per Doppelklick (`file:///...`) wird aus Sicherheitsgründen blockiert.
   - **Lösung:** Ausführung über lokalen Server (z. B. VS Code Extension *Live Server*).
@@ -370,6 +372,7 @@ alert("Schritt 2: Gruß aus der ausgelagerten JavaScript-Datei!");
 3. **In `02_extern.html` im `<head>` verknüpfen:**
 ```html
 <head>
+  <meta charset="UTF-8">
   <title>Externe Einbindung</title>
   <!-- defer: Lädt im Hintergrund, führt erst nach dem HTML-Aufbau aus -->
   <script defer src="mein_skript.js"></script>
@@ -427,7 +430,7 @@ console.log(sageHallo("Geovis-Studi"));
 - **`let` (Veränderlich):**
   - Für Variablen, deren Wert sich **später ändert** (z. B. Zähler in Schleifen).
   - Gültig nur im jeweiligen Code-Block (*Block Scope* `{ ... }`).
-- **❌ Entfall: Kein `var` mehr nutzen!**
+- **Entfall: Kein `var` mehr nutzen!**
   - `var` hat keinen Block-Scope und leidet unter *Hoisting* (Hochziehen von Variablen).
   Führt in der Praxis zu schwer auffindbaren Bugs.
 
@@ -1135,9 +1138,9 @@ console.log(zaehler()); // 2
 | Merkmal | Function Declaration | Arrow Function (`=>`) |
 | :--- | :--- | :--- |
 | **Syntax** | `function name() {}` | `const name = () => {}` |
-| **Hoisting** | ✅ Ja (überall aufrufbar) | ❌ Nein (erst nach Zeile verfügbar) |
+| **Hoisting** | Ja (überall aufrufbar) | Nein (erst nach Zeile verfügbar) |
 | **`this`-Bindung** | Dynamisch (hängt vom Aufrufer ab) | Lexikalisch (erbt vom Umfeld) |
-| **Impliziter Return** | ❌ Nein (benötigt `return`) | ✅ Ja (bei Einzeiler ohne `{}`) |
+| **Impliziter Return** | Nein (benötigt `return`) | Ja (bei Einzeiler ohne `{}`) |
 
 > **Best Practice:** Nutze **Arrow Functions** für Helper, Array-Methoden & Event-Handler. Nutze **Function Declarations** für zentrale Skript-Funktionen.
 
@@ -1152,6 +1155,139 @@ console.log(zaehler()); // 2
   4. **Closures:** `erstelleWarenkorbTracker()` kapselt den Zählerstand privat im Scope.
 
 > **Ausprobieren:** Öffne [`Samples/JS/functions-demo.html`](../Samples/JS/functions-demo.html) im Browser und teste die Interaktionen!
+
+---
+### Hands-on 10 (1/2): Eigene Funktion schreiben & aufrufen
+
+**Ziel:** Wiederkehrende Berechnungen in eine eigene Funktion kapseln und mit `return` ein Ergebnis zurückgeben.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `10_funktionen.html`.
+2. **HTML mit `<script>`-Block abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 10: Eigene Funktionen</h1>
+  <script>
+    function berechneFlaeche(breite, hoehe = 10) { // Parameter: breite, hoehe
+      return breite * hoehe;
+    }
+    const ergebnis = berechneFlaeche(5, 4); // Aufruf & Ergebnis speichern
+    console.log(`Fläche: ${ergebnis} m²`);
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 10 (2/2): Wiederverwendbarkeit & Standard-Parameter testen
+
+3. **Ausführen & Konsole prüfen:**
+   - Öffne `10_funktionen.html` im Browser und drücke `F12` ➔ Reiter **Console**.
+   - *Ausgabe:* `Fläche: 20 m²`
+
+---
+
+4. **Funktion mehrfach & mit Standard-Parameter nutzen:**
+   - Ergänze im `<script>` direkt darunter zwei weitere Aufrufe:
+```javascript
+console.log(`Zweite Fläche: ${berechneFlaeche(8, 3)} m²`);
+console.log(`Standard-Höhe: ${berechneFlaeche(6)} m²`);
+```
+   - Speichern und im Browser neu laden (`F5`).
+   - *Lerneffekt:* Beim zweiten Aufruf (`berechneFlaeche(6)`) fehlt das zweite Argument – JavaScript nutzt automatisch den Standardwert `hoehe = 10` (`6 * 10 = 60`).
+
+---
+### Hands-on 11 (1/2): Kompakte Arrow Functions (`=>`)
+
+**Ziel:** Kurze Funktionen in moderner Pfeil-Schreibweise (ES6) notieren.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `11_arrow_functions.html`.
+
+---
+2. **HTML mit `<script>`-Block abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 11: Arrow Functions</h1>
+  <script>
+    // Einzeiler: geschweifte Klammern und 'return' entfallen
+    const verdoppeln = (zahl) => zahl * 2;
+    // Mehrzeiler: benötigt { } und ein explizites 'return'
+    const begruessen = (name) => {
+      const text = `Hallo ${name}, willkommen bei Geovis!`;
+      return text;
+    };
+    console.log(verdoppeln(7));
+    console.log(begruessen("Anna"));
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 11 (2/2): Implizites `return` vs. Block-Körper
+
+3. **Ausführen & Konsole prüfen:**
+   - Öffne `11_arrow_functions.html` im Browser (`F12` ➔ **Console**).
+   - *Ausgabe:* `14` und `Hallo Anna, willkommen bei Geovis!`
+
+---
+4. **Typischen Anfängerfehler provozieren:**
+   - Schreibe bei `verdoppeln` testweise geschweifte Klammern um die Rechnung, **ohne** `return`:
+```javascript
+const verdoppeln = (zahl) => { zahl * 2 };
+```
+   - Speichern und neu laden (`F5`): In der Konsole erscheint jetzt `undefined`!
+   - *Merksatz:* Sobald du `{ ... }` bei einer Arrow Function verwendest, **musst** du `return` schreiben – sonst gibt die Funktion nichts zurück. Mache die Änderung danach wieder rückgängig.
+
+---
+### Hands-on 12 (1/2): Scope (Gültigkeitsbereich) verstehen
+
+**Ziel:** Erleben, warum Variablen innerhalb einer Funktion nach außen hin geschützt sind.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `12_scope.html`.
+
+---
+
+2. **HTML mit `<script>`-Block abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 12: Scope verstehen</h1>
+  <script>
+    const modulName = "Webprogrammierung"; // Globaler Scope
+
+    function zeigeInfo() {
+      const geheimCode = "THWS-2026"; // Lokaler Scope (nur hier gültig!)
+      console.log(`Modul: ${modulName}`);
+      console.log(`Code: ${geheimCode}`);
+    }
+
+    zeigeInfo();
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 12 (2/2): Lokalen Scope in der Konsole testen
+
+3. **Ausführen & Konsole prüfen:**
+   - Öffne `12_scope.html` im Browser (`F12` ➔ **Console**).
+   - *Ausgabe:* `Modul: Webprogrammierung` und `Code: THWS-2026`.
+
+---
+
+4. **Grenze des lokalen Scopes austesten:**
+   - Schreibe ganz unten im `<script>` (nach `zeigeInfo();`) folgende Zeile:
+```javascript
+console.log(geheimCode); // Versuch, von außen zuzugreifen
+```
+   - Speichern und neu laden (`F5`): In der Konsole erscheint ein roter `ReferenceError: geheimCode is not defined`.
+   - *Lerneffekt:* Funktionen sehen globale Variablen (`modulName`), aber Code außerhalb sieht **keine** lokalen Variablen (`geheimCode`). Kommentiere die fehlerhafte Zeile zum Schluss mit `//` aus.
 
 ---
 <!-- _class: structural-->
@@ -1320,6 +1456,154 @@ const userConfig = { ...basisConfig, fontSize: 18, sidebar: true };
 
 **Ausprobieren:**
 Öffne [`Samples/JS/arrays-demo.html`](../Samples/JS/arrays-demo.html) im Browser und teste die interaktiven Buttons!
+
+---
+### Hands-on 13 (1/2): Objekte erstellen & auslesen
+
+**Ziel:** Zusammengehörige Daten als Schlüssel-Wert-Paare speichern und gezielt abrufen.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `13_objekte.html`.
+
+---
+2. **HTML mit `<script>`-Block abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 13: Objekte & JSON</h1>
+  <script>
+    const ort = {
+      name: "Würzburg",
+      einwohner: 127000,
+      istHauptstadt: false
+    };
+    // Zugriff per Punkt-Notation und Klammer-Notation
+    console.log(`Stadt: ${ort.name}`);
+    console.log(`Einwohner: ${ort["einwohner"]}`);
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 13 (2/2): Objekte ändern & in JSON umwandeln
+
+3. **Ausführen & Konsole prüfen:**
+   - Öffne `13_objekte.html` im Browser (`F12` ➔ **Console**).
+   - *Ausgabe:* `Stadt: Würzburg` und `Einwohner: 127000`.
+
+---
+
+4. **Objekt erweitern & als JSON-String exportieren:**
+   - Ergänze im `<script>` direkt darunter:
+```javascript
+ort.einwohner = 130000;        // Bestehenden Wert ändern
+ort.bundesland = "Bayern";     // Neue Eigenschaft hinzufügen
+
+const jsonText = JSON.stringify(ort);
+console.log("Als JSON-Text:", jsonText);
+```
+   - Speichern und neu laden (`F5`).
+   - *Lerneffekt:* `const` bei Objekten schützt nur die Variable selbst – die Eigenschaften **im** Objekt dürfen weiterhin verändert und ergänzt werden!
+
+---
+### Hands-on 14 (1/2): Arrays anlegen & Indizes prüfen
+
+**Ziel:** Geordnete Listen anlegen und den 0-basierten Index verstehen.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `14_arrays.html`.
+
+---
+
+2. **HTML mit `<script>`-Block abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 14: Arrays & Methoden</h1>
+  <script>
+    const temperaturen = [12, 24, 18, 30, 9];
+
+    console.log("Erster Wert (Index 0):", temperaturen[0]);
+    console.log("Anzahl Messwerte:", temperaturen.length);
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 14 (2/2): Moderne Array-Methoden `filter()` & `map()`
+
+3. **Ausführen & Konsole prüfen:**
+   - Öffne `14_arrays.html` im Browser (`F12` ➔ **Console**).
+   - *Ausgabe:* `Erster Wert (Index 0): 12` und `Anzahl Messwerte: 5`.
+
+---
+
+4. **Daten filtern und umwandeln:**
+   - Ergänze im `<script>` direkt darunter:
+```javascript
+// Alle Temperaturen >= 20 herausfiltern
+const warmeTage = temperaturen.filter((temp) => temp >= 20);
+console.log("Warme Tage:", warmeTage);
+
+// Jede Temperatur in einen Text mit Einheit umwandeln
+const beschriftet = warmeTage.map((temp) => `${temp} °C`);
+console.log("Formatiert:", beschriftet);
+```
+   - Speichern und neu laden (`F5`).
+   - *Lerneffekt:* `filter()` und `map()` erzeugen **neue** Arrays, ohne die ursprüngliche Liste `temperaturen` zu verändern.
+
+---
+### Hands-on 15 (1/2): Destructuring (Werte entpacken)
+
+**Ziel:** Werte aus Objekten und Arrays kompakt in eigene Variablen entpacken.
+
+1. **Datei anlegen:** Erstelle in VS Code eine neue Datei `15_destructuring_spread.html`.
+
+---
+
+2. **HTML mit `<script>`-Block abtippen:**
+```html
+<!DOCTYPE html>
+<html lang="de">
+<body>
+  <h1>Hands-on 15: Destructuring & Spread</h1>
+  <script>
+    // Array-Destructuring (Reihenfolge entscheidet)
+    const koordinaten = [49.79, 9.93];
+    const [lat, lng] = koordinaten;
+    console.log(`Breite: ${lat}, Länge: ${lng}`);
+    // Objekt-Destructuring (Schlüsselname entscheidet)
+    const adresse = { stadt: "Würzburg", plz: 97070 };
+    const { stadt, plz } = adresse;
+    console.log(`${plz} ${stadt}`);
+  </script>
+</body>
+</html>
+```
+
+---
+### Hands-on 15 (2/2): Listen & Objekte mit Spread (`...`) kombinieren
+
+3. **Ausführen & Konsole prüfen:**
+   - Öffne `15_destructuring_spread.html` im Browser (`F12` ➔ **Console**).
+   - *Ausgabe:* `Breite: 49.79, Länge: 9.93` und `97070 Würzburg`.
+
+---
+4. **Spread-Operator (`...`) ausprobieren:**
+   - Ergänze im `<script>` direkt darunter:
+```javascript
+const nord = ["Hamburg", "Bremen"];
+const sued = ["Würzburg", "München"];
+const alleStaedte = [...nord, ...sued];
+console.log("Kombiniert:", alleStaedte);
+
+const erweiterteAdresse = { ...adresse, land: "Deutschland" };
+console.log("Erweitert:", erweiterteAdresse);
+```
+   - Speichern und neu laden (`F5`).
+   - *Merksatz:* Mit `...` entpackst du alle Elemente eines Arrays oder alle Eigenschaften eines Objekts sauber in eine neue Struktur.
 
 ---
 <!-- _class: structural-->
